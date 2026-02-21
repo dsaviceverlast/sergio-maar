@@ -1,0 +1,8 @@
+version: '3.8'
+services:
+  sergio-maar:
+    build: .
+    container_name: sergio-maar
+    restart: unless-stopped
+    ports:
+      - "3008:80"

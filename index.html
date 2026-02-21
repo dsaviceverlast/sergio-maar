@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sergio Maar | Music Producer & DJ</title>
+    <meta name="description" content="Sergio Maar - Music Producer, DJ & Remixer. Listen to original tracks and remixes.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #8B5CF6;
+            --primary-glow: rgba(139, 92, 246, 0.4);
+            --accent: #06B6D4;
+            --bg-dark: #0a0a0f;
+            --bg-card: rgba(255, 255, 255, 0.03);
+            --text: #e4e4e7;
+            --text-muted: #71717a;
+            --border: rgba(255, 255, 255, 0.06);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Animated background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(ellipse at 20% 50%, rgba(139, 92, 246, 0.08) 0%, transparent 50%),
+                        radial-gradient(ellipse at 80% 20%, rgba(6, 182, 212, 0.06) 0%, transparent 50%),
+                        radial-gradient(ellipse at 50% 80%, rgba(139, 92, 246, 0.04) 0%, transparent 50%);
+            animation: bgMove 20s ease-in-out infinite;
+        }
+
+        @keyframes bgMove {
+            0%, 100% { transform: translate(0, 0); }
+            33% { transform: translate(-2%, 1%); }
+            66% { transform: translate(1%, -2%); }
+        }
+
+        /* Audio visualizer bars */
+        .visualizer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 120px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 3px;
+            opacity: 0.15;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .visualizer .bar {
+            width: 3px;
+            background: linear-gradient(to top, var(--primary), var(--accent));
+            border-radius: 2px 2px 0 0;
+            animation: barPulse var(--duration) ease-in-out infinite;
+            animation-delay: var(--delay);
+        }
+
+        @keyframes barPulse {
+            0%, 100% { height: var(--min-h); }
+            50% { height: var(--max-h); }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            padding: 1.2rem 2rem;
+            backdrop-filter: blur(20px);
+            background: rgba(10, 10, 15, 0.8);
+            border-bottom: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        nav .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--text);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+            padding: 2rem;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 800px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1.2rem;
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            backdrop-filter: blur(10px);
+            background: var(--bg-card);
+        }
+
+        .hero-badge .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #22c55e;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        .hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 700;
+            line-height: 1.05;
+            letter-spacing: -2px;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 .gradient {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 500px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.7;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.9rem 2rem;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), #7c3aed);
+            color: white;
+            box-shadow: 0 4px 20px var(--primary-glow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px var(--primary-glow);
+        }
+
+        .btn-secondary {
+            background: var(--bg-card);
+            color: var(--text);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            background: rgba(139, 92, 246, 0.1);
+        }
+
+        /* Section styling */
+        section {
+            position: relative;
+            z-index: 1;
+            padding: 6rem 2rem;
+        }
+
+        .section-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            letter-spacing: -1px;
+            margin-bottom: 3rem;
+        }
+
+        /* Tracks Grid */
+        .tracks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .track-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .track-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .track-card:hover::before {
+            opacity: 1;
+        }
+
+        .track-card:hover {
+            border-color: rgba(139, 92, 246, 0.3);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 40px rgba(139, 92, 246, 0.1);
+        }
+
+        .track-type {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+
+        .type-original {
+            background: rgba(139, 92, 246, 0.15);
+            color: var(--primary);
+        }
+
+        .type-remix {
+            background: rgba(6, 182, 212, 0.15);
+            color: var(--accent);
+        }
+
+        .track-card h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .track-card p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .track-play {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            color: var(--primary);
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .play-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(139, 92, 246, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .track-card:hover .play-icon {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* SoundCloud Embed */
+        .sc-embed {
+            margin-top: 3rem;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 0.25rem;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .skill-card:hover {
+            border-color: rgba(139, 92, 246, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .skill-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .skill-card h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .skill-card p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            text-align: center;
+        }
+
+        .contact-links {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 2rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .contact-link:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(139, 92, 246, 0.15);
+        }
+
+        .contact-link svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Footer */
+        footer {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 3rem 2rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* Mobile hamburger */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 5px;
+        }
+
+        .hamburger span {
+            width: 24px;
+            height: 2px;
+            background: var(--text);
+            transition: all 0.3s;
+        }
+
+        /* Scroll animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                background: rgba(10, 10, 15, 0.95);
+                backdrop-filter: blur(20px);
+                padding: 1.5rem 2rem;
+                gap: 1rem;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .tracks-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                letter-spacing: -1px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+
+    <!-- Audio Visualizer -->
+    <div class="visualizer" id="visualizer"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-inner">
+            <div class="logo">SERGIO MAAR</div>
+            <button class="hamburger" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="#music">Music</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="dot"></span>
+                Available for Collaborations
+            </div>
+            <h1>
+                <span class="gradient">Sergio</span><br>Maar
+            </h1>
+            <p>Music Producer, DJ & Remixer. Writing, composing, producing, mixing & mastering original tracks and remixes.</p>
+            <div class="hero-buttons">
+                <a href="https://soundcloud.com/sergio-maar-990" target="_blank" class="btn btn-primary">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M11.56 8.87V17h8.76c1.85 0 3.35-1.54 3.35-3.43 0-1.9-1.5-3.43-3.35-3.43-.35 0-.69.05-1 .14C18.88 7.97 17.07 6.2 14.84 6.2c-1.24 0-2.36.52-3.15 1.36L11.56 8.87zM7 9h2v8H7V9zm-4 2h2v6H3v-6zm8-4h2v10h-2V7z"/></svg>
+                    Listen on SoundCloud
+                </a>
+                <a href="#music" class="btn btn-secondary">
+                    Explore Tracks ↓
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Music Section -->
+    <section id="music">
+        <div class="section-inner reveal">
+            <div class="section-label">Discography</div>
+            <h2 class="section-title">Featured Tracks</h2>
+
+            <div class="tracks-grid">
+                <a href="https://soundcloud.com/sergio-maar-990/theres-no-tomorrow" target="_blank" class="track-card">
+                    <span class="track-type type-original">Original</span>
+                    <h3>There's No Tomorrow</h3>
+                    <p>An atmospheric journey through dark melodic soundscapes</p>
+                    <div class="track-play">
+                        <span class="play-icon">▶</span>
+                        Play on SoundCloud
+                    </div>
+                </a>
+
+                <a href="https://soundcloud.com/sergio-maar-990/through-the-beat" target="_blank" class="track-card">
+                    <span class="track-type type-original">Original</span>
+                    <h3>Through the Beat</h3>
+                    <p>High-energy production with driving rhythms and euphoric drops</p>
+                    <div class="track-play">
+                        <span class="play-icon">▶</span>
+                        Play on SoundCloud
+                    </div>
+                </a>
+
+                <a href="https://soundcloud.com/sergio-maar-990/sergio-maar-vs-vangelis-conquest-of-paradise" target="_blank" class="track-card">
+                    <span class="track-type type-remix">Remix</span>
+                    <h3>Conquest of Paradise</h3>
+                    <p>Epic rework of Vangelis' timeless classic</p>
+                    <div class="track-play">
+                        <span class="play-icon">▶</span>
+                        Play on SoundCloud
+                    </div>
+                </a>
+
+                <a href="https://soundcloud.com/sergio-maar-990/sergio-maar-x-bonnie-x-clyde-out-of-my-system-raw-mix" target="_blank" class="track-card">
+                    <span class="track-type type-original">Original</span>
+                    <h3>Out Of My System</h3>
+                    <p>Raw mix with powerful bass lines and hypnotic melodies</p>
+                    <div class="track-play">
+                        <span class="play-icon">▶</span>
+                        Play on SoundCloud
+                    </div>
+                </a>
+
+                <a href="https://soundcloud.com/sergio-maar-990/britney-spears-criminal-sergio-maar-2019-bootleg" target="_blank" class="track-card">
+                    <span class="track-type type-remix">Remix</span>
+                    <h3>Criminal (Remix)</h3>
+                    <p>Britney Spears classic reimagined with modern electronic production</p>
+                    <div class="track-play">
+                        <span class="play-icon">▶</span>
+                        Play on SoundCloud
+                    </div>
+                </a>
+
+                <a href="https://soundcloud.com/sergio-maar-990/a-pa-pa" target="_blank" class="track-card">
+                    <span class="track-type type-original">Original</span>
+                    <h3>A Pa-Pa</h3>
+                    <p>Infectious rhythm with Balkan-influenced electronic vibes</p>
+                    <div class="track-play">
+                        <span class="play-icon">▶</span>
+                        Play on SoundCloud
+                    </div>
+                </a>
+
+                <a href="https://soundcloud.com/sergio-maar-990/rrak-tak-tak" target="_blank" class="track-card">
+                    <span class="track-type type-original">Original</span>
+                    <h3>RRAK TAK TAK</h3>
+                    <p>128 BPM slap house banger with explosive energy</p>
+                    <div class="track-play">
+                        <span class="play-icon">▶</span>
+                        Play on SoundCloud
+                    </div>
+                </a>
+
+                <a href="https://soundcloud.com/sergio-maar-990/simge-uzulmedin-mi-sergio-maar-remix" target="_blank" class="track-card">
+                    <span class="track-type type-remix">Remix</span>
+                    <h3>Üzülmedin mi? (Remix)</h3>
+                    <p>Simge's Turkish hit with a fresh electronic twist</p>
+                    <div class="track-play">
+                        <span class="play-icon">▶</span>
+                        Play on SoundCloud
+                    </div>
+                </a>
+
+                <a href="https://soundcloud.com/sergio-maar-990/jojo-leave-get-out-sergio-maar-2019-bootleg-v1" target="_blank" class="track-card">
+                    <span class="track-type type-remix">Remix</span>
+                    <h3>Leave (Get Out) Remix</h3>
+                    <p>JoJo's iconic track reborn as an electronic dance floor anthem</p>
+                    <div class="track-play">
+                        <span class="play-icon">▶</span>
+                        Play on SoundCloud
+                    </div>
+                </a>
+            </div>
+
+            <!-- SoundCloud Embed -->
+            <div class="sc-embed">
+                <iframe width="100%" height="300" scrolling="no" frameborder="no" allow="autoplay"
+                    src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/sergio-maar-990&color=%238B5CF6&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=true">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="section-inner reveal">
+            <div class="about-grid">
+                <div class="about-text">
+                    <div class="section-label">About</div>
+                    <h2 class="section-title">The Sound Behind<br>the Name</h2>
+                    <p>Sergio Maar is a versatile music producer who writes, composes, produces, mixes, and masters all of his own music. From energetic slap house to atmospheric melodic productions, every track is crafted with precision and passion.</p>
+                    <p>Blending electronic dance music with diverse influences — from Balkan rhythms to Turkish melodies and pop reimaginations — Sergio creates a unique sonic identity that transcends genres.</p>
+                </div>
+                <div class="about-stats">
+                    <div class="stat-card">
+                        <div class="stat-number">9+</div>
+                        <div class="stat-label">Released Tracks</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">5+</div>
+                        <div class="stat-label">Original Productions</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">4+</div>
+                        <div class="stat-label">Remixes</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">∞</div>
+                        <div class="stat-label">Passion</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <div class="section-inner reveal">
+            <div class="section-label">Expertise</div>
+            <h2 class="section-title">What I Do</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-icon">🎹</div>
+                    <h3>Composition</h3>
+                    <p>Writing original melodies and arrangements from scratch</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🎛️</div>
+                    <h3>Production</h3>
+                    <p>Full electronic music production with modern DAWs and synthesizers</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🔊</div>
+                    <h3>Mixing</h3>
+                    <p>Professional mixing to achieve clean, powerful sound</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">💿</div>
+                    <h3>Mastering</h3>
+                    <p>Final polish for streaming and club-ready loudness</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🎧</div>
+                    <h3>DJing</h3>
+                    <p>Live sets blending genres and energizing the crowd</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🔄</div>
+                    <h3>Remixing</h3>
+                    <p>Reimagining tracks with a fresh electronic perspective</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="section-inner contact-section reveal">
+            <div class="section-label">Get in Touch</div>
+            <h2 class="section-title">Let's Make Music Together</h2>
+            <p style="color: var(--text-muted); max-width: 500px; margin: 0 auto 2rem; font-size: 1.05rem;">
+                Open for collaborations, remix requests, and bookings.
+            </p>
+            <div class="contact-links">
+                <a href="https://soundcloud.com/sergio-maar-990" target="_blank" class="contact-link">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.56 8.87V17h8.76c1.85 0 3.35-1.54 3.35-3.43 0-1.9-1.5-3.43-3.35-3.43-.35 0-.69.05-1 .14C18.88 7.97 17.07 6.2 14.84 6.2c-1.24 0-2.36.52-3.15 1.36L11.56 8.87zM7 9h2v8H7V9zm-4 2h2v6H3v-6zm8-4h2v10h-2V7z"/></svg>
+                    SoundCloud
+                </a>
+                <a href="mailto:contact@sergiomaar.com" class="contact-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                    Email
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Sergio Maar. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Create visualizer bars
+        const visualizer = document.getElementById('visualizer');
+        for (let i = 0; i < 80; i++) {
+            const bar = document.createElement('div');
+            bar.className = 'bar';
+            bar.style.setProperty('--delay', `${Math.random() * 2}s`);
+            bar.style.setProperty('--duration', `${1 + Math.random() * 2}s`);
+            bar.style.setProperty('--min-h', `${5 + Math.random() * 15}px`);
+            bar.style.setProperty('--max-h', `${30 + Math.random() * 70}px`);
+            visualizer.appendChild(bar);
+        }
+
+        // Scroll reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Nav scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.style.padding = '0.8rem 2rem';
+            } else {
+                nav.style.padding = '1.2rem 2rem';
+            }
+        });
+    </script>
+</body>
+</html>
